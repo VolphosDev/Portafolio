@@ -1,0 +1,313 @@
+@import "tailwindcss";
+
+/* Los colores siguen una cámara térmica: de noche (frío) a blanco (caliente). */
+@theme {
+  --font-sans: var(--font-texto), sans-serif;
+  --font-punto: var(--font-sensor), sans-serif;
+  --color-noche: #0a0b2e;
+  --color-frio: #1d1887;
+  --color-tibio: #a3155f;
+  --color-calor: #ff8a1f;
+  --color-fuego: #ffd23f;
+  --color-blanco: #fff6c4;
+  --color-hielo: #46dcff;
+  --color-niebla: #c9cdf5;
+  /* Demostración del plano */
+  --color-hoja: #fff6dc;
+  --color-linea: #e0b878;
+  --color-tinta: #0a0b2e;
+  --color-suave: #43304a;
+  --color-rojo: #a3155f;
+  --color-brasa: #ff5a36;
+}
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  background: var(--color-noche);
+  color: white;
+  scrollbar-color: var(--color-calor) var(--color-noche);
+}
+
+/* Puntero de 8 bits. Cambia de color para verse bien sobre cada fondo. */
+html,
+#goat {
+  --flecha: url("/cursor/flecha-amarillo.png") 1 1, auto;
+  --mano: url("/cursor/mano-amarillo.png") 8 1, pointer;
+  cursor: var(--flecha);
+}
+#semantika {
+  --flecha: url("/cursor/flecha-celeste.png") 1 1, auto;
+  --mano: url("/cursor/mano-celeste.png") 8 1, pointer;
+  cursor: var(--flecha);
+}
+#inmobiliaria {
+  --flecha: url("/cursor/flecha-crema.png") 1 1, auto;
+  --mano: url("/cursor/mano-crema.png") 8 1, pointer;
+  cursor: var(--flecha);
+}
+:is(#experiencia, #contacto) {
+  --flecha: url("/cursor/flecha-rosa.png") 1 1, auto;
+  --mano: url("/cursor/mano-rosa.png") 8 1, pointer;
+  cursor: var(--flecha);
+}
+a,
+button {
+  cursor: var(--mano);
+}
+
+::selection {
+  background: var(--color-hielo);
+  color: var(--color-noche);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-hielo);
+  outline-offset: 3px;
+}
+:is(#inmobiliaria, #experiencia, #contacto) :focus-visible {
+  outline-color: var(--color-noche);
+}
+.bg-noche :focus-visible {
+  outline-color: var(--color-hielo);
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+[id] {
+  scroll-margin-top: 3.25rem;
+}
+
+/* Títulos hechos de puntos */
+@utility punto {
+  font-family: var(--font-punto);
+  font-weight: 700;
+  line-height: 0.84;
+  font-variation-settings: "ELSH" 2, "ELGR" 1;
+}
+
+/* Esquinas escalonadas, como píxeles grandes */
+@utility pixel {
+  --p: 8px;
+  clip-path: polygon(
+    0 calc(var(--p) * 2), var(--p) calc(var(--p) * 2), var(--p) var(--p), calc(var(--p) * 2) var(--p), calc(var(--p) * 2) 0,
+    calc(100% - var(--p) * 2) 0, calc(100% - var(--p) * 2) var(--p), calc(100% - var(--p)) var(--p), calc(100% - var(--p)) calc(var(--p) * 2), 100% calc(var(--p) * 2),
+    100% calc(100% - var(--p) * 2), calc(100% - var(--p)) calc(100% - var(--p) * 2), calc(100% - var(--p)) calc(100% - var(--p)), calc(100% - var(--p) * 2) calc(100% - var(--p)), calc(100% - var(--p) * 2) 100%,
+    calc(var(--p) * 2) 100%, calc(var(--p) * 2) calc(100% - var(--p)), var(--p) calc(100% - var(--p)), var(--p) calc(100% - var(--p) * 2), 0 calc(100% - var(--p) * 2)
+  );
+}
+
+/* Cambio de temperatura entre secciones: el fondo sube 48px sobre la anterior, en puntos sueltos. */
+.borde-puntos {
+  height: calc(100% + 48px);
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='48' shape-rendering='crispEdges'%3E%3Cpath d='M0 40h192v8H0zM0 32h40v8H0zM48 32h24v8H48zM80 32h56v8H80zM152 32h40v8h-40zM8 24h16v8H8zM56 24h8v8h-8zM88 24h24v8H88zM120 24h8v8h-8zM160 24h24v8h-24zM16 16h8v8h-8zM96 16h8v8h-8zM128 16h8v8h-8zM168 16h8v8h-8zM40 16h8v8h-8zM72 8h8v8h-8zM104 0h8v8h-8zM176 8h8v8h-8z'/%3E%3C/svg%3E") 0 0 repeat-x,
+    linear-gradient(black, black) 0 48px / 100% 100% no-repeat;
+}
+
+.marcas > li {
+  position: relative;
+  padding-left: 1.75rem;
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.45em;
+    width: 0.75rem;
+    height: 0.75rem;
+    background: currentColor;
+    clip-path: polygon(33% 0, 67% 0, 67% 33%, 100% 33%, 100% 67%, 67% 67%, 67% 100%, 33% 100%, 33% 67%, 0 67%, 0 33%, 33% 33%);
+  }
+}
+
+@utility enlace {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  &:hover {
+    text-decoration-thickness: 3px;
+  }
+}
+
+@utility boton {
+  --p: 4px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0 1.375rem;
+  background: var(--color-noche);
+  color: white;
+  font-weight: 600;
+  clip-path: polygon(0 var(--p), var(--p) var(--p), var(--p) 0, calc(100% - var(--p)) 0, calc(100% - var(--p)) var(--p), 100% var(--p), 100% calc(100% - var(--p)), calc(100% - var(--p)) calc(100% - var(--p)), calc(100% - var(--p)) 100%, var(--p) 100%, var(--p) calc(100% - var(--p)), 0 calc(100% - var(--p)));
+  transition: background 0.15s, color 0.15s;
+  &:hover {
+    background: var(--color-frio);
+  }
+  &:focus-visible {
+    outline-offset: -5px;
+  }
+}
+
+@utility boton-lleno {
+  background: var(--color-fuego);
+  color: var(--color-noche);
+  &:hover {
+    background: white;
+  }
+  &:focus-visible {
+    outline-color: var(--color-noche);
+  }
+}
+
+/* Barra que recorre el voucher mientras se lee */
+.lector {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 8px;
+  background: var(--color-hielo);
+  animation: lee 0.9s steps(14) both;
+}
+@keyframes lee {
+  to {
+    left: 100%;
+  }
+}
+
+/* Diagramas */
+.opcion {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  background: #24256a;
+  font-weight: 600;
+  cursor: var(--mano);
+  transition: background 0.15s, color 0.15s;
+  &:hover {
+    background: #3a3ba0;
+  }
+  &[aria-pressed="true"] {
+    background: var(--color-fuego);
+    color: var(--color-noche);
+  }
+}
+[data-tipo="interfaz"] {
+  --relleno: #f0509a;
+  --letra: var(--color-noche);
+}
+[data-tipo="módulo"] {
+  --relleno: var(--color-fuego);
+  --letra: var(--color-noche);
+}
+[data-tipo="datos"] {
+  --relleno: var(--color-hielo);
+  --letra: var(--color-noche);
+}
+[data-tipo="externo"] {
+  --relleno: #ff8a4c;
+  --letra: var(--color-noche);
+}
+.paso {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  background: var(--relleno);
+  color: var(--letra);
+  font-weight: 700;
+}
+.diagrama {
+  > path {
+    fill: none;
+    stroke: #3f418f;
+    stroke-width: 2;
+    &[data-activo] {
+      stroke: white;
+      stroke-width: 3;
+      stroke-dasharray: 8 6;
+      animation: corre 0.7s linear infinite;
+    }
+  }
+  .cuerpo {
+    fill: #15164a;
+    stroke: #5557b5;
+    stroke-width: 1.5;
+    transition: fill 0.25s;
+  }
+  .borde {
+    fill: none;
+    stroke: #7b7de0;
+    stroke-width: 1.5;
+  }
+  text {
+    fill: var(--color-niebla);
+    font-size: 12.5px;
+  }
+  .tipo {
+    font-size: 11.5px;
+  }
+  .nombre {
+    fill: white;
+    font-size: 17px;
+    font-weight: 650;
+  }
+  g[data-activo] {
+    .cuerpo {
+      fill: var(--relleno);
+      stroke: var(--relleno);
+    }
+    .borde {
+      stroke: var(--letra);
+    }
+    text {
+      fill: var(--letra);
+    }
+  }
+}
+@keyframes corre {
+  to {
+    stroke-dashoffset: -14;
+  }
+}
+
+/* Plano del piso. El ancho de "tiempo" baja mientras dura el bloqueo. */
+@keyframes vence {
+  to {
+    transform: scaleX(0);
+  }
+}
+.tiempo {
+  transform-origin: left;
+  animation: vence var(--dura) linear forwards;
+}
+
+/* La cadena de agentes: cada robot salta cuando le llega la pregunta. */
+.robot {
+  animation: turno 10s steps(1) infinite;
+  animation-delay: calc(var(--turno) * 1s);
+}
+@keyframes turno {
+  0%, 4% {
+    translate: 0 -8px;
+  }
+  2%, 6%, 100% {
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .robot {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  .diagrama > path[data-activo] {
+    animation: none;
+  }
+}
