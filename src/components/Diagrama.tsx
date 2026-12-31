@@ -1,6 +1,7 @@
 "use client"; // responde a los clics
 
 import { useId, useState } from "react";
+import { traductor, type Idioma } from "@/data/ingles";
 import type { Nodo, Sistema } from "@/data/sistemas";
 
 // Diagrama de componentes. Cada columna mide 184 y cada fila 132.
@@ -17,7 +18,8 @@ function ruta(a: Nodo, b: Nodo) {
   return `M${x1} ${p.y + ALTO}V${p.y + ALTO + 26}H${x2}V${q.y}`;
 }
 
-export function Diagrama({ sistema }: { sistema: Sistema }) {
+export function Diagrama({ sistema, idioma }: { sistema: Sistema; idioma: Idioma }) {
+  const t = traductor(idioma);
   const [elegido, setElegido] = useState(0);
   const id = useId();
   const flujo = sistema.flujos[elegido];
@@ -27,14 +29,14 @@ export function Diagrama({ sistema }: { sistema: Sistema }) {
 
   return (
     <figure className="pixel bg-noche p-5 text-white sm:p-8">
-      <figcaption id={id} className="text-lg">{sistema.pregunta}</figcaption>
+      <figcaption id={id} className="text-lg">{t(sistema.pregunta)}</figcaption>
       <div role="group" aria-labelledby={id} className="mt-4 flex flex-wrap gap-2">
         {sistema.flujos.map((f, i) => (
-          <button key={f.nombre} type="button" aria-pressed={i === elegido} onClick={() => setElegido(i)} className="opcion">{f.nombre}</button>
+          <button key={f.nombre} type="button" aria-pressed={i === elegido} onClick={() => setElegido(i)} className="opcion">{t(f.nombre)}</button>
         ))}
       </div>
 
-      <svg viewBox={`0 0 920 ${filas * 132 - 40}`} role="img" aria-label={`Diagrama de componentes de ${sistema.nombre}`} className="diagrama mt-8 hidden w-full lg:block">
+      <svg viewBox={`0 0 920 ${filas * 132 - 40}`} role="img" aria-label={t("Diagrama de componentes de {}", sistema.nombre)} className="diagrama mt-8 hidden w-full lg:block">
         {[...sistema.enlaces].sort((a, b) => Number(flujo.enlaces.includes(a)) - Number(flujo.enlaces.includes(b))).map((e) => {
           const [a, b] = e.split("-").map(nodo);
           return <path key={e} d={ruta(a, b)} data-activo={flujo.enlaces.includes(e) || undefined} />;
@@ -56,9 +58,9 @@ export function Diagrama({ sistema }: { sistema: Sistema }) {
                   <path className="borde" d={`M${x + w - 22} ${y + 8}h14v16h-14zM${x + w - 26} ${y + 11}h8v3h-8zM${x + w - 26} ${y + 18}h8v3h-8z`} />
                 </>
               )}
-              <text x={x + 12} y={y + 24 + baja} className="tipo">«{n.tipo}»</text>
-              <text x={x + 12} y={y + 46 + baja} className="nombre">{n.nombre}</text>
-              <text x={x + 12} y={y + 65 + baja} className="detalle">{n.detalle}</text>
+              <text x={x + 12} y={y + 24 + baja} className="tipo">«{t(n.tipo)}»</text>
+              <text x={x + 12} y={y + 46 + baja} className="nombre">{t(n.nombre)}</text>
+              <text x={x + 12} y={y + 65 + baja} className="detalle">{t(n.detalle)}</text>
             </g>
           );
         })}
@@ -68,7 +70,7 @@ export function Diagrama({ sistema }: { sistema: Sistema }) {
         {flujo.pasos.map((p, i) => (
           <li key={p.texto} className="flex gap-3">
             <span aria-hidden="true" className="paso" data-tipo={nodo(p.en).tipo}>{i + 1}</span>
-            <p><strong className="block font-semibold">{nodo(p.en).nombre}</strong><span className="text-niebla">{p.texto}</span></p>
+            <p><strong className="block font-semibold">{t(nodo(p.en).nombre)}</strong><span className="text-niebla">{t(p.texto)}</span></p>
           </li>
         ))}
       </ol>

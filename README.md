@@ -6,6 +6,7 @@ Mi página personal, hecha con Next.js, React, TypeScript y Tailwind. No usa bac
 
 - La computadora de la portada sigue el puntero con la mirada.
 - Los diagramas muestran el recorrido de cada proceso de Semantika y Goat Duelist.
+- Está en español (`/`) y en inglés (`/en`). Al entrar usa el idioma del navegador, y el interruptor de arriba lo cambia.
 - Dos demostraciones: el bloqueo de departamentos y la detección de vouchers repetidos, con datos inventados.
 
 ## Verla en tu computadora
@@ -23,6 +24,7 @@ Luego abre http://localhost:3002
 
 - `src/data/portafolio.ts`: textos de los proyectos, experiencia, tecnologías y enlaces.
 - `src/data/sistemas.ts`: diagramas y los nueve agentes de Semantika.
+- `src/data/ingles.ts`: la traducción. Si cambias un texto en español, cambia también aquí su original.
 - `public/cv-charlie-morales.pdf`: el CV que se descarga.
 - `src/imagenes/`: capturas de los proyectos.
 

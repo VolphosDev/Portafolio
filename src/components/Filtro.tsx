@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
+import { traductor, type Idioma } from "@/data/ingles";
 import { agentes } from "@/data/sistemas";
 import corregir from "@/imagenes/semantika-corregir.webp";
 
@@ -30,32 +31,32 @@ function Robot({ i }: { i: number }) {
   );
 }
 
-export function Filtro() {
+export function Filtro({ idioma }: { idioma: Idioma }) {
+  const t = traductor(idioma);
   return (
     <div className="mt-20">
-      <h3 className="punto text-6xl sm:text-7xl">Nueve agentes y un docente</h3>
+      <h3 className="punto text-6xl sm:text-7xl">{t("Nueve agentes y un docente")}</h3>
       <p className="mt-5 max-w-2xl text-lg">
-        Las preguntas del banco pasan por esta cadena. Si un agente encuentra un error, la pregunta se corrige o se
-        descarta, y se genera otra.
+        {t("Las preguntas del banco pasan por esta cadena. Si un agente encuentra un error, la pregunta se corrige o se descarta, y se genera otra.")}
       </p>
       <ol className="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
         {agentes.map((a, i) => (
           <li key={a.nombre} className="flex items-start gap-4">
             <Robot i={i} />
             <div>
-              <h4 className="text-lg font-bold">{i + 1}. {a.nombre}</h4>
-              <p className="mt-0.5 text-niebla">{a.hace}</p>
+              <h4 className="text-lg font-bold">{i + 1}. {t(a.nombre)}</h4>
+              <p className="mt-0.5 text-niebla">{t(a.hace)}</p>
             </div>
           </li>
         ))}
         <li className="pixel grid items-center gap-x-10 gap-y-6 bg-fuego p-6 text-noche sm:col-span-2 sm:p-8 md:grid-cols-2 lg:col-span-3">
           <div>
-          <h4 className="text-2xl font-bold">10. El docente decide</h4>
-          <p className="mt-1 max-w-2xl text-lg">Lee cada pregunta, la edita si hace falta y la aprueba. Sin su aprobación, ninguna pregunta del banco llega a los alumnos.</p>
+          <h4 className="text-2xl font-bold">10. {t("El docente decide")}</h4>
+          <p className="mt-1 max-w-2xl text-lg">{t("Lee cada pregunta, la edita si hace falta y la aprueba. Sin su aprobación, ninguna pregunta del banco llega a los alumnos.")}</p>
           </div>
           <Image
             src={corregir}
-            alt="Un docente edita las alternativas de una pregunta pendiente antes de aprobarla"
+            alt={t("Un docente edita las alternativas de una pregunta pendiente antes de aprobarla")}
             sizes="(min-width: 768px) 480px, 100vw"
             className="pixel w-full"
           />

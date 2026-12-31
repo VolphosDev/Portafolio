@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { traductor, type Idioma } from "@/data/ingles";
 import dominio from "@/imagenes/semantika-dominio.webp";
 import explica from "@/imagenes/semantika-explica.webp";
 import mapa from "@/imagenes/semantika-mapa.webp";
@@ -18,20 +19,21 @@ const PANTALLAS = [
   { nombre: "Tienda de Aria", imagen: tienda, texto: "Con las monedas que gana practicando, el alumno viste a Aria. Las compras no cambian la nota.", alt: "Tienda con versiones de Aria y accesorios" },
 ];
 
-export function Explora() {
+export function Explora({ idioma }: { idioma: Idioma }) {
+  const t = traductor(idioma);
   const [elegida, setElegida] = useState(0);
   const p = PANTALLAS[elegida];
   return (
     <figure className="pixel mt-8 grid items-center gap-x-10 gap-y-6 bg-noche p-5 sm:p-8 lg:grid-cols-[17rem_1fr]">
       <div>
-        <div role="group" aria-label="Pantallas de Semantika" className="flex flex-wrap gap-2 lg:flex-col">
+        <div role="group" aria-label={t("Pantallas de Semantika")} className="flex flex-wrap gap-2 lg:flex-col">
           {PANTALLAS.map((x, i) => (
-            <button key={x.nombre} type="button" aria-pressed={i === elegida} onClick={() => setElegida(i)} className="opcion text-left">{x.nombre}</button>
+            <button key={x.nombre} type="button" aria-pressed={i === elegida} onClick={() => setElegida(i)} className="opcion text-left">{t(x.nombre)}</button>
           ))}
         </div>
-        <figcaption aria-live="polite" className="mt-6 min-h-20 text-lg leading-snug lg:min-h-40">{p.texto}</figcaption>
+        <figcaption aria-live="polite" className="mt-6 min-h-20 text-lg leading-snug lg:min-h-40">{t(p.texto)}</figcaption>
       </div>
-      <Image src={p.imagen} alt={p.alt} sizes="(min-width: 1152px) 710px, 100vw" className="pixel aspect-[1110/753] w-full object-cover" />
+      <Image src={p.imagen} alt={t(p.alt)} sizes="(min-width: 1152px) 710px, 100vw" className="pixel aspect-[1110/753] w-full object-cover" />
     </figure>
   );
 }

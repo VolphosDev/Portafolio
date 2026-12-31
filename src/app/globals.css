@@ -164,6 +164,83 @@ h3 {
   }
 }
 
+/* Interruptor de idioma: dos casillas y una ficha amarilla que salta a la elegida. */
+.interruptor {
+  --p: 4px;
+  position: relative;
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(2, 2.5rem);
+  background: #34367a;
+  clip-path: polygon(0 var(--p), var(--p) var(--p), var(--p) 0, calc(100% - var(--p)) 0, calc(100% - var(--p)) var(--p), 100% var(--p), 100% calc(100% - var(--p)), calc(100% - var(--p)) calc(100% - var(--p)), calc(100% - var(--p)) 100%, var(--p) 100%, var(--p) calc(100% - var(--p)), 0 calc(100% - var(--p)));
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 4px auto 4px 4px;
+    width: calc(50% - 4px);
+    background: var(--color-fuego);
+    transition: translate 0.2s steps(4);
+  }
+  &[data-idioma="en"]::before,
+  &[data-idioma="es"]:has(a:last-child:active)::before {
+    translate: 100% 0;
+  }
+  &[data-idioma="en"]:has(a:first-child:active)::before {
+    translate: 0 0;
+  }
+  a {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 2.75rem;
+    font-family: var(--font-punto);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1;
+    &:hover {
+      color: var(--color-fuego);
+    }
+    &[aria-current] {
+      color: var(--color-noche);
+    }
+    &:focus-visible {
+      outline-offset: -6px;
+    }
+  }
+}
+
+/* En pantallas muy angostas solo cabe el idioma al que se puede cambiar. */
+@media (width < 360px) {
+  .interruptor {
+    grid-template-columns: 2.5rem;
+    &::before,
+    a[aria-current] {
+      display: none;
+    }
+  }
+}
+
+/* Al cambiar de idioma, la página nueva entra por franjas, como una pantalla antigua. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-old(root) {
+    animation: none;
+  }
+  ::view-transition-new(root) {
+    animation: enciende 0.5s steps(10) both;
+  }
+}
+@keyframes enciende {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
 /* Barra que recorre el voucher mientras se lee */
 .lector {
   position: absolute;
