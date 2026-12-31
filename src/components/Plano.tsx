@@ -20,7 +20,7 @@ export function Plano({ idioma }: { idioma: Idioma }) {
   const t = traductor(idioma);
   const [yo, setYo] = useState<Vendedor>("A");
   const [bloqueos, setBloqueos] = useState<Record<string, Vendedor>>({});
-  const [aviso, setAviso] = useState(t("Elige un departamento libre."));
+  const [aviso, setAviso] = useState<[texto: string, ...datos: string[]]>(["Elige un departamento libre."]);
 
   function liberar(id: string) {
     setBloqueos((b) => Object.fromEntries(Object.entries(b).filter(([otro]) => otro !== id)));
@@ -30,11 +30,11 @@ export function Plano({ idioma }: { idioma: Idioma }) {
     const quien = bloqueos[id];
     if (!quien) {
       setBloqueos({ ...bloqueos, [id]: yo });
-      setAviso(t("El {} quedó bloqueado para ti. Ahora cambia de vendedor e intenta tomarlo.", id));
+      setAviso(["El {} quedó bloqueado para ti. Ahora cambia de vendedor e intenta tomarlo.", id]);
     } else if (quien === yo) {
       liberar(id);
-      setAviso(t("Soltaste el {}. Vuelve a estar libre.", id));
-    } else setAviso(t("No puedes tomar el {}: lo está atendiendo el vendedor {}.", id, quien));
+      setAviso(["Soltaste el {}. Vuelve a estar libre.", id]);
+    } else setAviso(["No puedes tomar el {}: lo está atendiendo el vendedor {}.", id, quien]);
   }
 
   return (
@@ -54,7 +54,7 @@ export function Plano({ idioma }: { idioma: Idioma }) {
         ))}
       </div>
 
-      <p role="status" className="my-4 min-h-12 font-medium">{aviso}</p>
+      <p role="status" className="my-4 min-h-12 font-medium">{t(...aviso)}</p>
       <figcaption className="text-sm text-suave">
         {t("Superdemo de reservas de {} segundos.", DURA)}
       </figcaption>

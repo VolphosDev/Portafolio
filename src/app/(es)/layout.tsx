@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { Marco, sitio } from "@/components/Marco";
+import { TITULOS } from "@/data/ingles";
 
 export const metadata: Metadata = {
   ...sitio,
-  title: "Charlie Morales Benites, desarrollo full stack",
+  title: TITULOS.es,
   description: "Aplicaciones web completas con React, Next.js y Spring Boot, e integración de inteligencia artificial.",
 };
 

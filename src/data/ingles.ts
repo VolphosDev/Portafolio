@@ -3,6 +3,12 @@
 
 export type Idioma = "es" | "en";
 
+// Lo que dice la pestaña del navegador.
+export const TITULOS = {
+  es: "Charlie Morales Benites, desarrollo full stack",
+  en: "Charlie Morales Benites, full stack developer",
+};
+
 const INGLES: Record<string, string> = {
   // Página
   "Principal": "Main",

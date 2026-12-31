@@ -1,5 +1,5 @@
 import { Pagina } from "@/components/Pagina";
 
 export default function Inicio() {
-  return <Pagina idioma="es" />;
+  return <Pagina inicial="es" />;
 }

@@ -1,5 +1,7 @@
+"use client"; // cambia de idioma sin recargar
+
 import Image, { type StaticImageData } from "next/image";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Diagrama } from "@/components/Diagrama";
 import { Explora } from "@/components/Explora";
 import { Escala } from "@/components/Escala";
@@ -26,7 +28,8 @@ const VISTAS = [
   { grado: "5.° de secundaria", imagen: quinto, alt: "Un panel más sobrio, con formas de practicar, repaso y dominio de cada tema" },
 ];
 
-export function Pagina({ idioma }: { idioma: Idioma }) {
+export function Pagina({ inicial }: { inicial: Idioma }) {
+  const [idioma, setIdioma] = useState(inicial);
   const t = traductor(idioma);
   return (
     <>
@@ -39,7 +42,7 @@ export function Pagina({ idioma }: { idioma: Idioma }) {
           </nav>
           <div className="flex items-center gap-x-3 sm:gap-x-5">
             <Escala idioma={idioma} />
-            <Idiomas idioma={idioma} />
+            <Idiomas idioma={idioma} alElegir={setIdioma} />
           </div>
         </div>
       </div>
